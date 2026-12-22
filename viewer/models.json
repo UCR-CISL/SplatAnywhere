@@ -1,0 +1,337 @@
+{
+ "notice": "NOTICE: The 3D models and the Google Street View pictures shown on this page (SplatAnywhere, ICLR 2027) are provided for viewing on this page only. Downloading, saving, copying, extracting, decrypting, reverse-engineering or redistributing them, or any part of them, in any form or by any means, is prohibited. The models are derived from Google Street View imagery and remain subject to its terms of use.",
+ "title": "SplatAnywhere — 3D viewer",
+ "data_base": "./m/",
+ "scenes": [
+  {
+   "id": "london",
+   "name": "London",
+   "models": [
+    {
+     "label": "0.94M Gaussians",
+     "file": "0a8ad953177025ca.bin",
+     "format": "spz",
+     "bytes": 16824457,
+     "size_mb": 16.8,
+     "camera": {
+      "pos": [
+       9.0678,
+       12.6442,
+       2.7882
+      ],
+      "R": [
+       -0.575862,
+       0.058578,
+       -0.815446,
+       0.817411,
+       0.059472,
+       -0.572977,
+       0.014932,
+       -0.99651,
+       -0.08213
+      ],
+      "fy": 960.0,
+      "height": 1080
+     }
+    }
+   ]
+  },
+  {
+   "id": "tokyo",
+   "name": "Tokyo",
+   "models": [
+    {
+     "label": "1.51M Gaussians",
+     "file": "410defd70b7fcd89.bin",
+     "format": "spz",
+     "bytes": 27081883,
+     "size_mb": 27.1,
+     "camera": {
+      "pos": [
+       -13.5937,
+       2.3283,
+       2.7976
+      ],
+      "R": [
+       -0.106051,
+       -0.08419,
+       0.99079,
+       -0.994304,
+       -0.001621,
+       -0.106565,
+       0.010578,
+       -0.996448,
+       -0.083538
+      ],
+      "fy": 960.0,
+      "height": 1080
+     }
+    }
+   ]
+  },
+  {
+   "id": "seattle",
+   "name": "Seattle",
+   "models": [
+    {
+     "label": "1.06M Gaussians",
+     "file": "8d64ddcf80b0496d.bin",
+     "format": "spz",
+     "bytes": 19132996,
+     "size_mb": 19.1,
+     "camera": {
+      "pos": [
+       -23.2574,
+       7.7917,
+       3.066
+      ],
+      "R": [
+       0.700413,
+       -0.077141,
+       0.709557,
+       -0.713542,
+       -0.052389,
+       0.698651,
+       -0.016721,
+       -0.995643,
+       -0.091737
+      ],
+      "fy": 960.0,
+      "height": 1080
+     }
+    }
+   ]
+  },
+  {
+   "id": "sf",
+   "name": "San Francisco",
+   "models": [
+    {
+     "label": "1.09M Gaussians",
+     "file": "e4d80b0bbe573d5f.bin",
+     "format": "spz",
+     "bytes": 19519120,
+     "size_mb": 19.5,
+     "camera": {
+      "pos": [
+       5.1544,
+       -17.2497,
+       2.369
+      ],
+      "R": [
+       0.997632,
+       -0.033516,
+       0.060067,
+       -0.062976,
+       -0.093832,
+       0.993594,
+       -0.027665,
+       -0.995024,
+       -0.09572
+      ],
+      "fy": 960.0,
+      "height": 1080
+     }
+    }
+   ]
+  },
+  {
+   "id": "nyc",
+   "name": "New York",
+   "models": [
+    {
+     "label": "1.37M Gaussians",
+     "file": "a941e7436c0030a0.bin",
+     "format": "spz",
+     "bytes": 24549176,
+     "size_mb": 24.5,
+     "camera": {
+      "pos": [
+       -13.9898,
+       0.3831,
+       2.8534
+      ],
+      "R": [
+       0.390296,
+       -0.074292,
+       0.917687,
+       -0.920641,
+       -0.041691,
+       0.388177,
+       0.009421,
+       -0.996365,
+       -0.084668
+      ],
+      "fy": 960.0,
+      "height": 1080
+     }
+    }
+   ]
+  },
+  {
+   "id": "pittsburgh",
+   "name": "Pittsburgh",
+   "models": [
+    {
+     "label": "1.04M Gaussians",
+     "file": "0620d182c22ab331.bin",
+     "format": "spz",
+     "bytes": 18578961,
+     "size_mb": 18.6,
+     "camera": {
+      "pos": [
+       14.0502,
+       21.2177,
+       3.8661
+      ],
+      "R": [
+       -0.08518,
+       0.073386,
+       -0.993659,
+       0.995734,
+       0.041784,
+       -0.082272,
+       0.035481,
+       -0.996428,
+       -0.076632
+      ],
+      "fy": 960.0,
+      "height": 1080
+     }
+    }
+   ]
+  },
+  {
+   "id": "miami",
+   "name": "Miami",
+   "models": [
+    {
+     "label": "0.90M Gaussians",
+     "file": "3e50f0b34d155539.bin",
+     "format": "spz",
+     "bytes": 16183614,
+     "size_mb": 16.2,
+     "camera": {
+      "pos": [
+       -2.5425,
+       3.0106,
+       2.5912
+      ],
+      "R": [
+       -0.720403,
+       0.058844,
+       -0.691055,
+       0.693554,
+       0.063455,
+       -0.717605,
+       0.001624,
+       -0.996248,
+       -0.086525
+      ],
+      "fy": 960.0,
+      "height": 1080
+     }
+    }
+   ]
+  },
+  {
+   "id": "dc",
+   "name": "Washington DC",
+   "models": [
+    {
+     "label": "0.70M Gaussians",
+     "file": "b6123d9c1bd9ed36.bin",
+     "format": "spz",
+     "bytes": 12597459,
+     "size_mb": 12.6,
+     "camera": {
+      "pos": [
+       9.9046,
+       -1.1334,
+       2.5912
+      ],
+      "R": [
+       -0.328523,
+       -0.081317,
+       0.940989,
+       -0.944218,
+       0.052447,
+       -0.325118,
+       -0.022914,
+       -0.995307,
+       -0.094011
+      ],
+      "fy": 960.0,
+      "height": 1080
+     }
+    }
+   ]
+  },
+  {
+   "id": "riverside",
+   "name": "Riverside",
+   "models": [
+    {
+     "label": "0.57M Gaussians",
+     "file": "dfd89374500a27ec.bin",
+     "format": "spz",
+     "bytes": 10242595,
+     "size_mb": 10.2,
+     "camera": {
+      "pos": [
+       1.2441,
+       0.9454,
+       0.0517
+      ],
+      "R": [
+       -0.295781,
+       0.003162,
+       0.95525,
+       -0.955134,
+       0.014966,
+       -0.295795,
+       -0.015231,
+       -0.999883,
+       -0.001407
+      ],
+      "fy": 456.02,
+      "height": 512
+     }
+    }
+   ]
+  },
+  {
+   "id": "irvine",
+   "name": "Irvine",
+   "models": [
+    {
+     "label": "0.69M Gaussians",
+     "file": "db9e79e7c9395f7e.bin",
+     "format": "spz",
+     "bytes": 12330502,
+     "size_mb": 12.3,
+     "camera": {
+      "pos": [
+       2.474,
+       1.0289,
+       0.1172
+      ],
+      "R": [
+       -0.059087,
+       0.025618,
+       -0.997925,
+       0.998195,
+       0.01228,
+       -0.058787,
+       0.010749,
+       -0.999596,
+       -0.026297
+      ],
+      "fy": 456.03,
+      "height": 512
+     }
+    }
+   ]
+  }
+ ]
+}
