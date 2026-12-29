@@ -1,0 +1,376 @@
+{
+ "notice": "NOTICE: The 3D models and the Google Street View pictures shown on this page (SplatAnywhere, ICLR 2027) are provided for viewing on this page only. Downloading, saving, copying, extracting, decrypting, reverse-engineering or redistributing them, or any part of them, in any form or by any means, is prohibited. The models are derived from Google Street View imagery and remain subject to its terms of use.",
+ "data_base": "./m/",
+ "scenes": [
+  {
+   "id": "london",
+   "name": "London",
+   "file": "aa5c390294ec8aa6.bin",
+   "bytes": 25300861,
+   "view": {
+    "up": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "x": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "lift": 2.5,
+    "wide": [
+     48,
+     12,
+     9
+    ],
+    "tall": [
+     50,
+     12,
+     9
+    ],
+    "el": [
+     3,
+     18
+    ],
+    "dist": [
+     5,
+     12
+    ]
+   }
+  },
+  {
+   "id": "tokyo",
+   "name": "Tokyo",
+   "file": "7da13d7fb23a5178.bin",
+   "bytes": 34490679,
+   "view": {
+    "up": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "x": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "lift": 2.1,
+    "wide": [
+     50,
+     12,
+     9
+    ],
+    "tall": [
+     60,
+     12,
+     9
+    ],
+    "el": [
+     3,
+     18
+    ],
+    "dist": [
+     5,
+     12
+    ]
+   }
+  },
+  {
+   "id": "seattle",
+   "name": "Seattle",
+   "file": "b3ca7cd57320cd2b.bin",
+   "bytes": 24541292,
+   "view": {
+    "up": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "x": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "lift": 2.5,
+    "wide": [
+     25,
+     12,
+     9
+    ],
+    "tall": [
+     20,
+     12,
+     9
+    ],
+    "el": [
+     3,
+     18
+    ],
+    "dist": [
+     5,
+     12
+    ]
+   }
+  },
+  {
+   "id": "sf",
+   "name": "San Francisco",
+   "file": "3b945596ea364561.bin",
+   "bytes": 30907948,
+   "view": {
+    "up": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "x": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "lift": 2.5,
+    "wide": [
+     48,
+     12,
+     9
+    ],
+    "tall": [
+     45,
+     12,
+     9
+    ],
+    "el": [
+     3,
+     18
+    ],
+    "dist": [
+     5,
+     12
+    ]
+   }
+  },
+  {
+   "id": "nyc",
+   "name": "New York",
+   "file": "d3a11caf044d7a0f.bin",
+   "bytes": 34170932,
+   "view": {
+    "up": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "x": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "lift": 2.5,
+    "wide": [
+     165,
+     12,
+     9
+    ],
+    "tall": [
+     180,
+     12,
+     7
+    ],
+    "el": [
+     3,
+     18
+    ],
+    "dist": [
+     5,
+     12
+    ]
+   }
+  },
+  {
+   "id": "pittsburgh",
+   "name": "Pittsburgh",
+   "file": "9f372ce7593b0801.bin",
+   "bytes": 21505062,
+   "view": {
+    "up": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "x": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "lift": 2.5,
+    "wide": [
+     300,
+     12,
+     9
+    ],
+    "tall": [
+     300,
+     12,
+     9
+    ],
+    "el": [
+     3,
+     18
+    ],
+    "dist": [
+     5,
+     12
+    ]
+   }
+  },
+  {
+   "id": "miami",
+   "name": "Miami",
+   "file": "cc69d9f0fd596e71.bin",
+   "bytes": 30495860,
+   "view": {
+    "up": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "x": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "lift": 2.5,
+    "wide": [
+     200,
+     12,
+     9
+    ],
+    "tall": [
+     200,
+     12,
+     9
+    ],
+    "el": [
+     3,
+     18
+    ],
+    "dist": [
+     5,
+     12
+    ]
+   }
+  },
+  {
+   "id": "dc",
+   "name": "Washington DC",
+   "file": "3cc29867a5f57460.bin",
+   "bytes": 18953804,
+   "view": {
+    "up": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "x": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "lift": 2.5,
+    "wide": [
+     140,
+     12,
+     9
+    ],
+    "tall": [
+     125,
+     12,
+     9
+    ],
+    "el": [
+     3,
+     18
+    ],
+    "dist": [
+     5,
+     12
+    ]
+   }
+  },
+  {
+   "id": "riverside",
+   "name": "Riverside",
+   "file": "720a3a244eb4bf5b.bin",
+   "bytes": 30190853,
+   "view": {
+    "up": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "x": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "lift": 2.5,
+    "wide": [
+     150,
+     12,
+     9
+    ],
+    "tall": [
+     150,
+     12,
+     9
+    ],
+    "el": [
+     3,
+     18
+    ],
+    "dist": [
+     5,
+     12
+    ]
+   }
+  },
+  {
+   "id": "irvine",
+   "name": "Irvine",
+   "file": "76282843aead3c80.bin",
+   "bytes": 34537285,
+   "view": {
+    "up": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "x": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "lift": 2.5,
+    "wide": [
+     45,
+     12,
+     9
+    ],
+    "tall": [
+     60,
+     12,
+     9
+    ],
+    "el": [
+     3,
+     18
+    ],
+    "dist": [
+     5,
+     12
+    ]
+   }
+  }
+ ]
+}

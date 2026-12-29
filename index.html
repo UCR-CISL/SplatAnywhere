@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<!--
+  NOTICE: The 3D models and the Google Street View pictures shown on this page (SplatAnywhere, ICLR 2027) are
+  provided for viewing on this page only. Downloading, saving, copying, extracting, decrypting,
+  reverse-engineering or redistributing them, or any part of them, in any form or by any means, is prohibited.
+  The models are derived from Google Street View imagery and remain subject to its terms of use.
+-->
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <!-- The 3D scenes and the Street View pictures need https -->
+  <script>if (location.protocol === 'http:' && /\.(ucr\.edu|github\.io)$/.test(location.hostname)) location.protocol = 'https:';</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SplatAnywhere: 3D Gaussian Splatting from Sparse and Inconsistent Street Panoramas</title>
+  <meta name="description"
+    content="SplatAnywhere reconstructs 3D street scenes from public Google Street View panoramas, without dedicated capture.">
+  <meta property="og:title" content="SplatAnywhere: 3D Gaussian Splatting from Sparse and Inconsistent Street Panoramas">
+  <meta property="og:description"
+    content="3D street scenes from public Google Street View panoramas alone, in eight cities on three continents.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cisl.ucr.edu/SplatAnywhere/">
+  <meta property="og:image" content="https://cisl.ucr.edu/SplatAnywhere/static/images/social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#17191c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop offset='0' stop-color='%234da3ff'/%3E%3Cstop offset='1' stop-color='%234da3ff' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cellipse cx='32' cy='32' rx='30' ry='20' transform='rotate(-30 32 32)' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%232f86e0'/%3E%3C/svg%3E">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/index.css?v=15">
+</head>
+
+<body>
+
+  <a class="skip" href="#abstract">Skip to content</a>
+
+  <!-- ===== Top bar ===== -->
+  <div class="topbar">
+    <a class="brand" href="#top" tabindex="-1" aria-hidden="true">Splat<span>Anywhere</span></a>
+    <nav aria-label="Sections">
+      <a href="#compare">Compare</a>
+      <a href="#explore">Explore</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#citation">Cite</a>
+    </nav>
+  </div>
+
+  <!-- ===== Opening ===== -->
+  <header class="opening" id="top">
+    <div class="film" aria-hidden="true">
+      <picture>
+        <source media="(max-width: 700px) and (orientation: portrait)" srcset="static/images/hero_london_p.jpg">
+        <img src="static/images/hero_london.jpg" alt="" fetchpriority="high">
+      </picture>
+    </div>
+
+    <div class="wrap opening-copy">
+      <h1>Splat<span>Anywhere</span></h1>
+      <p class="opening-sub">3D Gaussian Splatting from Sparse and Inconsistent Street Panoramas</p>
+      <div class="opening-meta">
+        <p class="authors">
+          <span><a href="https://jianpengyao.github.io/" target="_blank" rel="noopener">Jianpeng Yao</a><sup>1</sup></span>
+          <span><a href="https://www.linkedin.com/in/jyue86/" target="_blank" rel="noopener">Justin Yue</a><sup>1</sup></span>
+          <span><a href="https://www.linkedin.com/in/yuhan210/" target="_blank" rel="noopener">Tiffany Chen</a><sup>2</sup></span>
+          <span><a href="https://hangqiu.github.io/" target="_blank" rel="noopener">Hang Qiu</a><sup>1</sup></span>
+        </p>
+        <p class="affiliations">
+          <span><sup>1</sup>University of California, Riverside</span>
+          <span><sup>2</sup>NVIDIA</span>
+          <strong>ICLR 2027</strong>
+        </p>
+        <div class="actions">
+          <a class="btn btn-main" href="#explore"><i class="fas fa-cube" aria-hidden="true"></i>Explore in 3D</a>
+          <a class="btn" href="https://openreview.net/forum?id=r5xM0GQW4G" target="_blank" rel="noopener"><i class="fas fa-file-lines" aria-hidden="true"></i>Paper</a>
+          <a class="btn" href="https://github.com/UCR-CISL/SplatAnywhere" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>Code<small>soon</small></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap reel">
+      <div class="reel-cities" role="group" aria-label="City shown in the film">
+        <button type="button" data-clip="london" aria-pressed="false"><span>London</span></button>
+        <button type="button" data-clip="tokyo" aria-pressed="false"><span>Tokyo</span></button>
+        <button type="button" data-clip="seattle" aria-pressed="false"><span>Seattle</span></button>
+        <button type="button" data-clip="sf" aria-pressed="false"><span>San Francisco</span></button>
+        <button type="button" data-clip="nyc" aria-pressed="false"><span>New York</span></button>
+        <button type="button" data-clip="pittsburgh" aria-pressed="false"><span>Pittsburgh</span></button>
+        <button type="button" data-clip="miami" aria-pressed="false"><span>Miami</span></button>
+        <button type="button" data-clip="dc" aria-pressed="false"><span>Washington DC</span></button>
+      </div>
+      <button type="button" class="reel-pause" aria-label="Pause the film"><i class="fas fa-pause" aria-hidden="true"></i></button>
+      <p class="reel-note">Novel views of our models, with the optional Difix3D+ refinement</p>
+      <p class="reel-next" aria-hidden="true"><span>Scroll for the next city</span><i class="fas fa-angle-down"></i></p>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== Abstract ===== -->
+    <section class="abstract" id="abstract">
+      <div class="wrap">
+        <h2>Abstract</h2>
+        <div class="prose">
+          <p>3D Gaussian Splatting (3DGS) produces photorealistic scene models, yet reconstructing street scenes
+            still requires dedicated capture for every target site, making reconstruction costs grow with every new
+            location. Google Street View (GSV) already covers a large share of the world's roads with panoramas
+            captured repeatedly over the years. Reconstruction from GSV would make a 3D model available wherever
+            enough panoramas exist, at no additional capture cost. However, GSV panoramas are sparse in camera
+            centers, which leaves depth weakly constrained and yields models that look acceptable at training
+            viewpoints but show floating artifacts under extrapolated views. They are also inconsistent in
+            appearance across capture sessions, which adds photometric error that no shared color can remove.
+            Standard photometric optimizers, ill-suited for this problem, compensate for the photometric error with
+            wrong geometry.</p>
+          <p>To reconstruct robustly from GSV, we present SplatAnywhere, an optimization-based pipeline that builds
+            structure-aligned 3DGS scenes directly from GSV panoramas. SplatAnywhere adds structural supervision
+            losses in the regions that Structure from Motion under-represents, suppresses splits where the views
+            disagree, reducing the number of Gaussians while improving the geometry, and uses a session appearance
+            adapter that takes up the photometric differences across capture sessions. Across street scenes sampled
+            from eight representative cities, SplatAnywhere achieves the overall best photometric quality and lowers
+            the 3D structural error by 26% to 95% relative to 3DGS baselines, and holds these gains for extrapolated
+            views.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Street View ===== -->
+    <section class="street" aria-labelledby="street-title">
+      <div class="wrap head">
+        <h2 id="street-title">The input is ordinary Street View</h2>
+        <p>One corner of London, taken only from the road, over seven years of changing light and traffic.</p>
+      </div>
+      <div class="years" role="group" aria-label="The same corner, 2019 to 2025">
+        <button type="button" aria-pressed="false"><canvas data-pic="years/2019" width="1200" height="750" role="img" aria-label="Street View of the corner in 2019, in glaring sun"></canvas><span>2019</span></button>
+        <button type="button" aria-pressed="false"><canvas data-pic="years/2020" width="1200" height="750" role="img" aria-label="The same corner in 2020, under gray clouds"></canvas><span>2020</span></button>
+        <button type="button" aria-pressed="false"><canvas data-pic="years/2021" width="1200" height="750" role="img" aria-label="The same corner in 2021, with a red bus"></canvas><span>2021</span></button>
+        <button type="button" aria-pressed="false"><canvas data-pic="years/2022" width="1200" height="750" role="img" aria-label="The same corner in 2022, with a van in front of the camera"></canvas><span>2022</span></button>
+        <button type="button" aria-pressed="false"><canvas data-pic="years/2023" width="1200" height="750" role="img" aria-label="The same corner in 2023, with crowds and taxis"></canvas><span>2023</span></button>
+        <button type="button" aria-pressed="false"><canvas data-pic="years/2024" width="1200" height="750" role="img" aria-label="The same corner in 2024, with new colorful shop windows"></canvas><span>2024</span></button>
+        <button type="button" aria-pressed="false"><canvas data-pic="years/2025" width="1200" height="750" role="img" aria-label="The same corner in 2025, under a deep blue sky"></canvas><span>2025</span></button>
+      </div>
+      <p class="wrap note">Piccadilly Circus: 192 panoramas from 22 capture sessions. Street View images &copy; Google.</p>
+    </section>
+
+    <!-- ===== Comparison ===== -->
+    <section class="compare on-asphalt" id="compare">
+      <div class="wrap head">
+        <div>
+          <h2>Road markings and curbs stay sharp</h2>
+          <p>Same input panoramas, same camera path, same refinement. Drag to compare.</p>
+        </div>
+        <div class="pick compare-cities" role="group" aria-label="City">
+          <button type="button" class="is-on" aria-pressed="true" data-compare="london">London</button>
+          <button type="button" aria-pressed="false" data-compare="tokyo">Tokyo</button>
+          <button type="button" aria-pressed="false" data-compare="seattle">Seattle</button>
+          <button type="button" aria-pressed="false" data-compare="sf">San Francisco</button>
+          <button type="button" aria-pressed="false" data-compare="nyc">New York</button>
+          <button type="button" aria-pressed="false" data-compare="pittsburgh">Pittsburgh</button>
+          <button type="button" aria-pressed="false" data-compare="miami">Miami</button>
+          <button type="button" aria-pressed="false" data-compare="dc">Washington DC</button>
+          <button type="button" aria-pressed="false" data-compare="riverside">Riverside*</button>
+          <button type="button" aria-pressed="false" data-compare="irvine">Irvine*</button>
+        </div>
+      </div>
+      <div class="stage slider" data-methods="vanilla,vid2sim,ours" data-city="london">
+        <canvas role="img" aria-label="Left: a baseline. Right: SplatAnywhere. The same flight through the scene."></canvas>
+        <div class="slider-left pick" role="group" aria-label="Method on the left">
+          <button type="button" class="is-on" aria-pressed="true" data-method="vanilla">Vanilla 3DGS</button>
+          <button type="button" aria-pressed="false" data-method="vid2sim">Vid2Sim</button>
+        </div>
+        <span class="slider-right">SplatAnywhere</span>
+        <div class="slider-kind pick" role="group" aria-label="Rendering, both sides">
+          <button type="button" class="is-on" aria-pressed="true" data-kind="">Direct rendering</button>
+          <button type="button" aria-pressed="false" data-kind="_difix">With Difix3D+</button>
+        </div>
+        <div class="slider-handle" role="slider" tabindex="0" aria-label="Divider between the two methods"
+             aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i class="fas fa-left-right" aria-hidden="true"></i></div>
+        <button type="button" class="slider-pause" aria-label="Pause the comparison"><i class="fas fa-pause" aria-hidden="true"></i></button>
+      </div>
+      <p class="wrap note">*Extra sites, not in the paper.</p>
+    </section>
+
+    <!-- ===== 3D scenes ===== -->
+    <section class="explore" id="explore">
+      <div class="wrap head">
+        <h2>Explore the scenes in 3D</h2>
+        <p>The trained models, rendered live in your browser. Drag to turn a scene.</p>
+      </div>
+      <div class="gallery">
+        <div class="stage viewer" data-base="viewer/">
+          <picture>
+            <source media="(max-width: 700px) and (orientation: portrait)" srcset="static/images/sites/london_p.jpg?v=3">
+            <img class="viewer-poster" src="static/images/sites/london.jpg?v=3" alt="Start view of the London scene" loading="lazy">
+          </picture>
+          <button type="button" class="btn btn-main viewer-enter"><i class="fas fa-cube" aria-hidden="true"></i><span>Open London</span><small>25 MB</small></button>
+        </div>
+        <div class="sites" role="group" aria-label="Scene">
+          <button type="button" class="is-on" aria-pressed="true" data-scene="london" data-mb="25"><img src="static/images/sites/london_t.jpg?v=3" alt="" loading="lazy"><span>London</span></button>
+          <button type="button" aria-pressed="false" data-scene="tokyo" data-mb="34"><img src="static/images/sites/tokyo_t.jpg?v=3" alt="" loading="lazy"><span>Tokyo</span></button>
+          <button type="button" aria-pressed="false" data-scene="seattle" data-mb="25"><img src="static/images/sites/seattle_t.jpg?v=3" alt="" loading="lazy"><span>Seattle</span></button>
+          <button type="button" aria-pressed="false" data-scene="sf" data-mb="31"><img src="static/images/sites/sf_t.jpg?v=3" alt="" loading="lazy"><span>San Francisco</span></button>
+          <button type="button" aria-pressed="false" data-scene="nyc" data-mb="34"><img src="static/images/sites/nyc_t.jpg?v=3" alt="" loading="lazy"><span>New York</span></button>
+          <button type="button" aria-pressed="false" data-scene="pittsburgh" data-mb="22"><img src="static/images/sites/pittsburgh_t.jpg?v=3" alt="" loading="lazy"><span>Pittsburgh</span></button>
+          <button type="button" aria-pressed="false" data-scene="miami" data-mb="30"><img src="static/images/sites/miami_t.jpg?v=3" alt="" loading="lazy"><span>Miami</span></button>
+          <button type="button" aria-pressed="false" data-scene="dc" data-mb="19"><img src="static/images/sites/dc_t.jpg?v=3" alt="" loading="lazy"><span>Washington DC</span></button>
+          <button type="button" aria-pressed="false" data-scene="riverside" data-mb="30"><img src="static/images/sites/riverside_t.jpg?v=3" alt="" loading="lazy"><span>Riverside*</span></button>
+          <button type="button" aria-pressed="false" data-scene="irvine" data-mb="35"><img src="static/images/sites/irvine_t.jpg?v=3" alt="" loading="lazy"><span>Irvine*</span></button>
+        </div>
+      </div>
+      <p class="wrap note">*Extra sites, not in the paper.</p>
+    </section>
+
+    <!-- ===== Method ===== -->
+    <section class="method" id="method">
+      <div class="wrap">
+        <div class="head">
+          <h2>Street View breaks 3DGS in two ways</h2>
+        </div>
+        <div class="causes">
+          <figure>
+            <img src="static/images/method/floaters.svg" width="455" height="214" alt="Two road cameras look along nearly the same ray; a Gaussian slides along it" loading="lazy">
+            <figcaption><b>Sparse.</b> Road cameras share nearly the same rays. A Gaussian can slide along them, and no
+              view notices.</figcaption>
+          </figure>
+          <figure>
+            <img src="static/images/method/conflict.svg" width="455" height="214" alt="Two capture sessions see one surface point in different colors; each pulls a Gaussian off the surface" loading="lazy">
+            <figcaption><b>Inconsistent.</b> Capture sessions disagree on color. The optimizer moves Gaussians off the
+              surface to fit both.</figcaption>
+          </figure>
+        </div>
+
+        <h3>Three additions to 3DGS training keep the geometry in place</h3>
+        <dl class="fixes">
+          <div>
+            <dt>Structural supervision</dt>
+            <dd>SfM depth, a road-height grid and ray clearance hold Gaussians on the surfaces.</dd>
+          </div>
+          <div>
+            <dt>Session appearance adapter</dt>
+            <dd>Takes up the color differences between sessions, so geometry does not have to.</dd>
+          </div>
+          <div>
+            <dt>Consensus gate</dt>
+            <dd>Splits a Gaussian only when its views agree, which keeps the model compact.</dd>
+          </div>
+        </dl>
+        <figure class="pipeline" tabindex="0" role="group" aria-label="Pipeline figure">
+          <button type="button" class="enlarge" title="Enlarge"><canvas data-pic="method_overview" width="2800" height="558" role="img" aria-label="SplatAnywhere pipeline: data processing, georeferenced structure from motion, 3DGS training with the three additions, and output"></canvas></button>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== Results ===== -->
+    <section class="results" id="results">
+      <div class="wrap">
+        <div class="head">
+          <h2>Lowest 3D structural error from street-level images</h2>
+          <p>3DSE: median distance from the rendered surface to airborne LiDAR, in meters, averaged over five cities.
+            Lower is better.</p>
+        </div>
+
+<!-- BEGIN CHART:3dse -->
+<div class="bars" data-max="2.455">
+<div class="pick" role="group" aria-label="View group">
+<button type="button" class="is-on" aria-pressed="true" data-what="Only the heading changes, at the position of a panorama.">Interpolation</button>
+<button type="button" aria-pressed="false" data-what="The camera looks 35° to 45° down at the road.">Pitch Shift</button>
+<button type="button" aria-pressed="false" data-what="The camera moves 4 m sideways, off the capture trajectory.">Lateral Shift</button>
+</div>
+<p class="bars-what">Only the heading changes, at the position of a panorama.</p>
+<ol class="bars-list">
+<li data-v="1.945 1.762 1.953"><div class="bars-row" tabindex="0"><span>InstantSplat*</span><span class="bars-bar"><i style="--v:79.2"></i><em>1.945</em></span></div></li>
+<li data-v="1.315 1.109 1.331"><div class="bars-row" tabindex="0"><span>OmniGS</span><span class="bars-bar"><i style="--v:53.6"></i><em>1.315</em></span></div></li>
+<li data-v="1.211 0.955 1.132"><div class="bars-row" tabindex="0"><span>SPARS3R</span><span class="bars-bar"><i style="--v:49.3"></i><em>1.211</em></span></div></li>
+<li data-v="1.201 0.931 1.217"><div class="bars-row" tabindex="0"><span>VGGT-X</span><span class="bars-bar"><i style="--v:48.9"></i><em>1.201</em></span></div></li>
+<li data-v="1.009 2.455 0.972"><div class="bars-row" tabindex="0"><span>DA3-GS</span><span class="bars-bar"><i style="--v:41.1"></i><em>1.009</em></span></div></li>
+<li data-v="0.979 0.670 0.951"><div class="bars-row" tabindex="0"><span>Vanilla 3DGS</span><span class="bars-bar"><i style="--v:39.9"></i><em>0.979</em></span></div></li>
+<li data-v="0.886 1.085 0.750"><div class="bars-row" tabindex="0"><span>WildGaussians*</span><span class="bars-bar"><i style="--v:36.1"></i><em>0.886</em></span></div></li>
+<li data-v="0.648 0.600 0.634"><div class="bars-row" tabindex="0"><span>Scaffold-GS</span><span class="bars-bar"><i style="--v:26.4"></i><em>0.648</em></span></div></li>
+<li data-v="0.567 1.056 0.569"><div class="bars-row" tabindex="0"><span>ChronoGS</span><span class="bars-bar"><i style="--v:23.1"></i><em>0.567</em></span></div></li>
+<li data-v="0.305 0.229 0.297"><div class="bars-row" tabindex="0"><span>Vid2Sim</span><span class="bars-bar"><i style="--v:12.4"></i><em>0.305</em></span></div></li>
+<li class="is-ours" data-v="0.209 0.123 0.220"><div class="bars-row" tabindex="0"><span>Ours</span><span class="bars-bar"><i style="--v:8.5"></i><em>0.209</em></span></div></li>
+</ol>
+<div class="bars-ref" data-v="0.122 0.077 0.118"><div class="bars-row" tabindex="0"><span>Google Earth<small>built from aerial capture</small></span><span class="bars-bar"><i style="--v:5.0"></i><em>0.122</em></span></div></div>
+</div>
+<!-- END CHART:3dse -->
+
+        <p class="note">*Stabilized variants of WildGaussians and InstantSplat.</p>
+        <p class="also">Image quality leads as well: highest SSIM on Interpolation and Pitch Shift, lowest KID and FID on
+          Lateral Shift.</p>
+
+        <figure class="qualitative">
+          <button type="button" class="enlarge" title="Enlarge"><canvas data-pic="qualitative" width="2400" height="1397" role="img" aria-label="Ground truth, ours and six other methods at eight novel views"></canvas></button>
+          <figcaption class="note">Novel views, all direct renderings without Difix3D+. Ours is rendered without session conditioning.
+            No photograph exists for Lateral Shift views.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== Citation ===== -->
+    <section class="citation" id="citation">
+      <div class="wrap">
+        <div class="head">
+          <h2>Citation</h2>
+          <button class="copy-btn" type="button">Copy BibTeX</button>
+        </div>
+        <div class="bibtex-block">
+          <pre><code>@inproceedings{yao2027splatanywhere,
+  title     = {SplatAnywhere: 3D Gaussian Splatting from Sparse and Inconsistent Street Panoramas},
+  author    = {Yao, Jianpeng and Yue, Justin and Chen, Tiffany and Qiu, Hang},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=r5xM0GQW4G}
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="closing on-asphalt">
+    <div class="wrap">
+      <p class="brand">Splat<span>Anywhere</span></p>
+      <p>Street View imagery &copy; Google. The 3D scenes and the Street View pictures are for viewing on
+        this page only; downloading or redistributing them is prohibited.</p>
+      <p>The code will be released for non-commercial research use only.</p>
+      <p>Page adapted from <a href="https://cisl.ucr.edu/CooperScene/" target="_blank" rel="noopener">CooperScene</a>.</p>
+    </div>
+  </footer>
+
+  <script src="static/js/media.js?v=3ea744bb"></script>
+  <script src="static/js/main.js?v=25"></script>
+
+</body>
+
+</html>
